@@ -24,6 +24,30 @@
           "value": "该界用顶点数控制每个子树根的模长，细化了对所有有限树的统一界。"
         }
       },
+      "review": {
+        "boundary_cases": "Order two is included and gives radius two. The zero root is included, and equality at the boundary of the disk is allowed by the inequality.",
+        "correspondence": {
+          "conclusion": "For such a root, its modulus is at most one plus the positive root whose index and radicand both equal the tree order minus one.",
+          "correspondence": "Grouping the Lean monomials by cardinality recovers the source polynomial. Positivity of the natural predecessor after coercion to the reals makes the real power exactly the positive radical in the source.",
+          "definitions": "Section One counts connected induced subgraphs by vertex number and defines subtree roots as the zeros of the resulting polynomial. The Lean sum indexes the same nonempty connected induced vertex sets directly.",
+          "hypotheses": "The vertex type is finite, the graph is a simple undirected tree, its order is at least two, and the complex number evaluates the subtree polynomial to zero.",
+          "reviewer": "site-review-aP53OBmI1RnrUWdhphJdAGNxuUauc8vyl9qgIHnw6nE",
+          "scope": "The bound is the full independent 2018 Conjecture Four dot One. The first assertion of the later Theorem One dot Three proves it. The later equality classification and the separately numbered translated annulus are outside this target.",
+          "source_statement": "Brown and Mol, first arXiv version, Section Four, page thirteen, Conjecture Four dot One, asks for a closed disk bound on every subtree root of every tree of order at least two."
+        },
+        "dependencies": "The definition is fixed by Section One of Brown and Mol. The proposition uses Mathlib finite types, induced simple graphs, complex norm and real powers. The later paper supplies the written proof.",
+        "domains": "Finite simple undirected trees and all complex roots are quantified. Tree order is a natural cardinality and the norm and radius belong to the real numbers.",
+        "evidence": {
+          "audit_sha256": "c98478c210506322f21929c0b74331b8a10afee16aa52b83839a8e9d5fe8b67a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c419185284f38c14a7c7cfec75b85e6aa631971ababfed53e0fc95711912b67d"
+        },
+        "nonvacuity": "The two-vertex tree has subtree polynomial with roots zero and negative two. Both satisfy the premises, and the latter attains the bound.",
+        "preparer": "site-publication-e29fd469b57510e31ea32ae0a361db439ce84aad",
+        "reviewer": "site-review-aP53OBmI1RnrUWdhphJdAGNxuUauc8vyl9qgIHnw6nE",
+        "source_sha256": "7860cb311b487a474a30cf4640c0b8d20cec2cba5da8de1e5a7cd5d77e6103ad",
+        "target_digest": "e3490981e618e9e39b52310c7da459ba6ab4971a41f7d16119c80202b61532f6"
+      },
       "source": {
         "authors": [
           "Jason I. Brown",
@@ -35,7 +59,7 @@
         "revision": "e29fd469b57510e31ea32ae0a361db439ce84aad",
         "sha256": "7860cb311b487a474a30cf4640c0b8d20cec2cba5da8de1e5a7cd5d77e6103ad"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e3490981e618e9e39b52310c7da459ba6ab4971a41f7d16119c80202b61532f6"
     }
   }
