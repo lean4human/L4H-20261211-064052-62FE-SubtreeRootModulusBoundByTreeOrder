@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $T$ be a finite tree of order $n\\ge 2$.",
+      "id": "tree-order",
+      "lean_fragment": "∀ {V : Type} [Fintype V] (G : SimpleGraph V), G.IsTree → 2 ≤ Fintype.card V →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $1\\le k\\le n$, let $s_k(T)$ count the connected induced subgraphs of $T$ on $k$ vertices. Its subtree polynomial is\n$$\\Phi_T(x)=\\sum_{k=1}^{n}s_k(T)x^k.$$",
+      "id": "subtree-polynomial",
+      "lean_fragment": "let Subtrees := {s : Finset V // s.Nonempty ∧ (G.induce (↑s : Set V)).Connected}\n      letI : Fintype Subtrees := Fintype.ofFinite Subtrees\n      let m : ℝ := (Fintype.card V - 1 : ℕ)\n      (∑ s : Subtrees, z ^ s.val.card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Brown and Mol’s conjecture asserts that for every such $T$ and every $z\\in\\mathbb{C}$ with $\\Phi_T(z)=0$,",
+      "id": "complex-root",
+      "lean_fragment": "∀ z : ℂ,\n      let Subtrees := {s : Finset V // s.Nonempty ∧ (G.induce (↑s : Set V)).Connected}\n      letI : Fintype Subtrees := Fintype.ofFinite Subtrees\n      let m : ℝ := (Fintype.card V - 1 : ℕ)\n      (∑ s : Subtrees, z ^ s.val.card) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Brown and Mol’s conjecture asserts that for every such $T$ and every $z\\in\\mathbb{C}$ with $\\Phi_T(z)=0$,\n$$|z|\\le 1+\\sqrt[n-1]{n-1}.$$",
+      "id": "closed-disk-bound",
+      "lean_fragment": "let m : ℝ := (Fintype.card V - 1 : ℕ)\n      (∑ s : Subtrees, z ^ s.val.card) = 0 → ‖z‖ ≤ 1 + m ^ (1 / m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The tree is a finite undirected simple graph. Its order $n$ is the number of vertices. Every complex root is included, including $z=0$.",
+      "id": "graph-and-zero-root",
+      "lean_fragment": "∀ {V : Type} [Fintype V] (G : SimpleGraph V), G.IsTree → 2 ≤ Fintype.card V →\n    ∀ z : ℂ,\n      let Subtrees := {s : Finset V // s.Nonempty ∧ (G.induce (↑s : Set V)).Connected}\n      letI : Fintype Subtrees := Fintype.ofFinite Subtrees\n      let m : ℝ := (Fintype.card V - 1 : ℕ)\n      (∑ s : Subtrees, z ^ s.val.card) = 0 → ‖z‖ ≤ 1 + m ^ (1 / m)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e29fd469b57510e31ea32ae0a361db439ce84aad",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition bounds the modulus of every complex root of the subtree polynomial of every finite tree with at least two vertices. The disk includes its boundary and is centered at zero. Its radius is one plus the positive root whose index and radicand both equal the number of vertices minus one.",
+      "credit": "Jason I. Brown and Lucas Mol proposed the conjecture in the first arXiv version of On the roots of the subtree polynomial in 2018. Xian’an Jin, Tianlong Ma, and Yi Wang proved the full bound in Theorem One dot Three on page three of the second arXiv version of Proof of a Brown-Mol conjecture on subtree roots. The proof appears in Section Three.",
+      "motivation": "Brown and Mol asked whether the number of vertices gives a more precise disk bound for the roots of the subtree polynomial. Each coefficient counts connected induced subgraphs of the corresponding size.",
+      "statement": "Let $T$ be a finite tree of order $n\\ge 2$. For $1\\le k\\le n$, let $s_k(T)$ count the connected induced subgraphs of $T$ on $k$ vertices. Its subtree polynomial is\n$$\\Phi_T(x)=\\sum_{k=1}^{n}s_k(T)x^k.$$\nBrown and Mol’s conjecture asserts that for every such $T$ and every $z\\in\\mathbb{C}$ with $\\Phi_T(z)=0$,\n$$|z|\\le 1+\\sqrt[n-1]{n-1}.$$",
+      "title": "Brown and Mol’s Conjecture on the Modulus of Subtree Roots"
+    },
+    "zh": {
+      "contribution": "冻结命题对每棵至少有两个顶点的有限树及其子树多项式的每个复根给出含等号的模长上界。圆盘以原点为中心。半径为一加一个正根，根指数和被开方数均为顶点数减一。",
+      "credit": "Jason I. Brown 与 Lucas Mol 在二〇一八年 On the roots of the subtree polynomial 的 arXiv 第一版提出猜想。Xian’an Jin、Tianlong Ma 与 Yi Wang 在 Proof of a Brown-Mol conjecture on subtree roots 的 arXiv 第二版第三页定理一点三证明完整上界，证明见第三节。",
+      "motivation": "Brown 与 Mol 问，能否按树的顶点数给出更精细的子树多项式根的圆盘界。每项系数按相应的顶点数统计连通诱导子图。",
+      "statement": "设 $T$ 是一棵阶数为 $n\\ge 2$ 的有限树。对 $1\\le k\\le n$，令 $s_k(T)$ 为 $T$ 中恰有 $k$ 个顶点的连通诱导子图数。其子树多项式为\n$$\\Phi_T(x)=\\sum_{k=1}^{n}s_k(T)x^k.$$\nBrown 与 Mol 的猜想断言，对每棵这样的树 $T$ 和每个满足 $\\Phi_T(z)=0$ 的复数 $z\\in\\mathbb{C}$，均有\n$$|z|\\le 1+\\sqrt[n-1]{n-1}.$$",
+      "title": "Brown 与 Mol 关于子树根模长的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-064052-62FE-SubtreeRootModulusBoundByTreeOrder",
+  "review_scope": {
+    "boundary_cases": "Order two is included and gives radius two. The zero root is included, and equality at the boundary of the disk is allowed by the inequality.",
+    "correspondence": {
+      "conclusion": "For such a root, its modulus is at most one plus the positive root whose index and radicand both equal the tree order minus one.",
+      "correspondence": "Grouping the Lean monomials by cardinality recovers the source polynomial. Positivity of the natural predecessor after coercion to the reals makes the real power exactly the positive radical in the source.",
+      "definitions": "Section One counts connected induced subgraphs by vertex number and defines subtree roots as the zeros of the resulting polynomial. The Lean sum indexes the same nonempty connected induced vertex sets directly.",
+      "hypotheses": "The vertex type is finite, the graph is a simple undirected tree, its order is at least two, and the complex number evaluates the subtree polynomial to zero.",
+      "reviewer": "site-review-aP53OBmI1RnrUWdhphJdAGNxuUauc8vyl9qgIHnw6nE",
+      "scope": "The bound is the full independent 2018 Conjecture Four dot One. The first assertion of the later Theorem One dot Three proves it. The later equality classification and the separately numbered translated annulus are outside this target.",
+      "source_statement": "Brown and Mol, first arXiv version, Section Four, page thirteen, Conjecture Four dot One, asks for a closed disk bound on every subtree root of every tree of order at least two."
+    },
+    "dependencies": "The definition is fixed by Section One of Brown and Mol. The proposition uses Mathlib finite types, induced simple graphs, complex norm and real powers. The later paper supplies the written proof.",
+    "domains": "Finite simple undirected trees and all complex roots are quantified. Tree order is a natural cardinality and the norm and radius belong to the real numbers.",
+    "nonvacuity": "The two-vertex tree has subtree polynomial with roots zero and negative two. Both satisfy the premises, and the latter attains the bound.",
+    "preparer": "site-publication-e29fd469b57510e31ea32ae0a361db439ce84aad",
+    "reviewer": "site-review-aP53OBmI1RnrUWdhphJdAGNxuUauc8vyl9qgIHnw6nE",
+    "source_sha256": "7860cb311b487a474a30cf4640c0b8d20cec2cba5da8de1e5a7cd5d77e6103ad",
+    "target_digest": "e3490981e618e9e39b52310c7da459ba6ab4971a41f7d16119c80202b61532f6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jason I. Brown",
+      "Lucas Mol"
+    ],
+    "locator": "Section Four, page thirteen, Conjecture Four dot One. Definition in Section One, page one.",
+    "path": "README.md",
+    "prior_credit": "Originally conjectured by Jason I. Brown and Lucas Mol. The fixed problem dossier and Blueprint credit Jin, Ma and Wang with proving the bound in Theorem One dot Three. The attribution to the later proof is based on those records.\n原猜想由 Jason I. Brown 和 Lucas Mol 提出。固定题档与 Blueprint 记载 Jin、Ma 与 Wang 在定理一点三证明了该界，后续证明的归功依据这两份记录。",
+    "revision": "e29fd469b57510e31ea32ae0a361db439ce84aad",
+    "sha256": "7860cb311b487a474a30cf4640c0b8d20cec2cba5da8de1e5a7cd5d77e6103ad"
+  },
+  "source_digest": "7860cb311b487a474a30cf4640c0b8d20cec2cba5da8de1e5a7cd5d77e6103ad",
+  "sources": {
+    "README.md": {
+      "sha256": "7860cb311b487a474a30cf4640c0b8d20cec2cba5da8de1e5a7cd5d77e6103ad"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ {V : Type} [Fintype V] (G : SimpleGraph V), G.IsTree → 2 ≤ Fintype.card V →\n    ∀ z : ℂ,\n      let Subtrees := {s : Finset V // s.Nonempty ∧ (G.induce (↑s : Set V)).Connected}\n      letI : Fintype Subtrees := Fintype.ofFinite Subtrees\n      let m : ℝ := (Fintype.card V - 1 : ℕ)\n      (∑ s : Subtrees, z ^ s.val.card) = 0 → ‖z‖ ≤ 1 + m ^ (1 / m)\n",
+    "state": "preparing",
+    "target_digest": "e3490981e618e9e39b52310c7da459ba6ab4971a41f7d16119c80202b61532f6"
+  },
+  "target_id": "proposition"
+}

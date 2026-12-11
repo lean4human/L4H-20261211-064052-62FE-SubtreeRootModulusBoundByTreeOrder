@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The threshold includes order two and excludes orders zero and one exactly as the original conjecture requires.",
+      "clause": "tree-order",
+      "conclusion": "The root implication applies to every tree meeting both premises, including all shapes and labelings.",
+      "definitions": "The order of the undirected simple tree is the cardinality of its vertex type.",
+      "dependencies": "Finite vertex cardinality and the simple graph tree predicate express the finite undirected simple tree convention.",
+      "hypotheses": "The tree predicate and the inclusive lower bound of two on the vertex count appear as premises before the complex root is chosen.",
+      "nonvacuity": "A single edge yields a two-vertex tree meeting both premises.",
+      "quantifiers": "The graph binder ranges over simple graphs on arbitrary finite vertex types, with tree and order conditions for every instance.",
+      "scope_and_credit": "Brown and Mol state this universal tree scope and lower threshold in their original conjecture. The later theorem uses the same threshold.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset is excluded. Singletons supply degree one, and the full vertex set supplies degree equal to the order.",
+      "clause": "subtree-polynomial",
+      "conclusion": "The Lean sum at the complex argument evaluates the subtree polynomial obtained by counting subtrees by size.",
+      "definitions": "A connected induced subgraph is specified by its vertex set. Grouping terms by size gives the source coefficients.",
+      "dependencies": "Induced graphs, finite subsets, and finite summation give the evaluation directly. The finite instance enumerates the indexing subtype.",
+      "hypotheses": "Each index of the sum is a finite subset with a nonemptiness witness and a connectedness witness for its induced graph.",
+      "nonvacuity": "The single edge supplies two singleton terms and one two-vertex term, giving twice the argument plus its square.",
+      "quantifiers": "The sum indexes every nonempty vertex set of the admitted tree that induces a connected graph, with one term per set.",
+      "scope_and_credit": "This is Section One of Brown and Mol’s original paper. The later proof uses the same sizes and counts in its introduction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero belongs to the complex domain and evaluates the sum to zero because every exponent is positive.",
+      "clause": "complex-root",
+      "conclusion": "Each complex number satisfying the vanishing premise is subject to the same order-dependent bound.",
+      "definitions": "A subtree root is a zero of the subtree polynomial. The Lean equality sets its finite-sum evaluation to zero.",
+      "dependencies": "Complex equality to zero on the finite sum expresses the root predicate directly.",
+      "hypotheses": "The complex argument has only a vanishing premise, with no realness, nonzero, or extremality requirement.",
+      "nonvacuity": "For a single edge, negative two and zero both satisfy the root premise.",
+      "quantifiers": "The statement quantifies over every complex number for every admitted tree. The implication applies wherever the number is a subtree root.",
+      "scope_and_credit": "Brown and Mol define subtree roots on page two. The first assertion of the later theorem covers all such roots.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order two the predecessor is one, so the radius is two and the inclusive inequality permits the boundary.",
+      "clause": "closed-disk-bound",
+      "conclusion": "The direction is an inclusive upper bound for modulus and describes the closed disk centered at zero.",
+      "definitions": "The norm is complex modulus. The real base is the natural predecessor of the vertex count, and the exponent is the reciprocal of that base.",
+      "dependencies": "Complex norm and real powers encode the original radius. The written proof derives nonvanishing strictly beyond that radius.",
+      "hypotheses": "Order at least two makes the predecessor positive, so the positive radical agrees with the real power used in the target.",
+      "nonvacuity": "The single-edge tree attains the bound at its nonzero root negative two.",
+      "quantifiers": "The inequality applies to every qualifying root, with the radius determined by the order of the chosen tree.",
+      "scope_and_credit": "Brown and Mol posed the disk bound. Xian’an Jin, Tianlong Ma, and Yi Wang prove it in the first assertion of Theorem One dot Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero all positive powers vanish and its modulus is zero. The radius is positive at every admitted tree order.",
+      "clause": "graph-and-zero-root",
+      "conclusion": "The target bounds every qualifying root, including zero, since zero is among the complex numbers satisfying the premise.",
+      "definitions": "The finite cardinality gives the tree order, and the nonempty connected induced subsets supply all positive-degree monomials.",
+      "dependencies": "Zero qualifies by nonemptiness of the indexing sets and the consequent positive degree of every summand.",
+      "hypotheses": "The assumptions paragraph describes the graph type, the order, and the scope of the vanishing premise.",
+      "nonvacuity": "Every admitted tree has the zero root, and the single edge additionally witnesses a nonzero instance.",
+      "quantifiers": "The universal binders include every finite simple undirected tree of sufficient order and every complex root.",
+      "scope_and_credit": "This is part of the original all-roots scope. The later paper’s separate lower bound is stated for nonzero roots.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c419185284f38c14a7c7cfec75b85e6aa631971ababfed53e0fc95711912b67d",
+  "repository": "lean4human/L4H-20261211-064052-62FE-SubtreeRootModulusBoundByTreeOrder",
+  "reviewer_operation": "site-review-aP53OBmI1RnrUWdhphJdAGNxuUauc8vyl9qgIHnw6nE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Brown and Mol’s Conjecture Four dot One on page thirteen is the independent original question. Section One on pages one and two identifies the coefficients and the roots. The frozen manuscript and Lean preserve every finite tree of order at least two, every complex zero of its subtree polynomial, and the inclusive origin-centered bound. Grouping connected induced vertex sets by size recovers the source coefficients. Jin, Ma, and Wang restate the question on page two and prove its full range in Section Three. The separately numbered translated annulus, same-order extremal uniqueness conjecture, and later equality characterization have different scopes.",
+  "source_digest": "7860cb311b487a474a30cf4640c0b8d20cec2cba5da8de1e5a7cd5d77e6103ad",
+  "target_id": "proposition"
+}
