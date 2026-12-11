@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-064052-62FE-SubtreeRootModulusBoundByTreeOrder",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $T$ be a finite tree of order $n\\ge 2$. For $1\\le k\\le n$, let $s_k(T)$ count the connected induced subgraphs of $T$ on $k$ vertices. Its subtree polynomial is\n$$\\Phi_T(x)=\\sum_{k=1}^{n}s_k(T)x^k.$$\nBrown and Mol’s conjecture asserts that for every such $T$ and every $z\\in\\mathbb{C}$ with $\\Phi_T(z)=0$,\n$$|z|\\le 1+\\sqrt[n-1]{n-1}.$$",
+          "title": "Brown and Mol’s Conjecture on the Modulus of Subtree Roots",
+          "value": "The bound controls the modulus of every subtree root by the number of vertices, refining the uniform bound for finite trees."
+        },
+        "zh": {
+          "statement": "设 $T$ 是一棵阶数为 $n\\ge 2$ 的有限树。对 $1\\le k\\le n$，令 $s_k(T)$ 为 $T$ 中恰有 $k$ 个顶点的连通诱导子图数。其子树多项式为\n$$\\Phi_T(x)=\\sum_{k=1}^{n}s_k(T)x^k.$$\nBrown 与 Mol 的猜想断言，对每棵这样的树 $T$ 和每个满足 $\\Phi_T(z)=0$ 的复数 $z\\in\\mathbb{C}$，均有\n$$|z|\\le 1+\\sqrt[n-1]{n-1}.$$",
+          "title": "Brown 与 Mol 关于子树根模长的猜想",
+          "value": "该界用顶点数控制每个子树根的模长，细化了对所有有限树的统一界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jason I. Brown",
+          "Lucas Mol"
+        ],
+        "locator": "Section Four, page thirteen, Conjecture Four dot One. Definition in Section One, page one.",
+        "path": "README.md",
+        "prior_credit": "Originally conjectured by Jason I. Brown and Lucas Mol. The fixed problem dossier and Blueprint credit Jin, Ma and Wang with proving the bound in Theorem One dot Three. The attribution to the later proof is based on those records.\n原猜想由 Jason I. Brown 和 Lucas Mol 提出。固定题档与 Blueprint 记载 Jin、Ma 与 Wang 在定理一点三证明了该界，后续证明的归功依据这两份记录。",
+        "revision": "e29fd469b57510e31ea32ae0a361db439ce84aad",
+        "sha256": "7860cb311b487a474a30cf4640c0b8d20cec2cba5da8de1e5a7cd5d77e6103ad"
+      },
+      "state": "preparing",
+      "target_digest": "e3490981e618e9e39b52310c7da459ba6ab4971a41f7d16119c80202b61532f6"
+    }
+  }
 }
